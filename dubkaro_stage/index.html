@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>DubKaro Demo Stage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage-shell" aria-label="DubKaro demo stage">
+    <h1 class="sr-only">DubKaro Demo Stage</h1>
+
+    <section class="stage-frame" id="stage-frame" aria-label="Video player">
+      <div class="video-viewport" id="video-viewport" data-aspect="landscape">
+        <video
+          id="stage-video"
+          class="stage-video"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Demo video stage"
+        ></video>
+
+        <div
+          id="caption-layer"
+          class="caption-layer"
+          aria-hidden="false"
+        >
+          <div id="caption-box" class="caption-box is-empty" lang="hi">
+            <span id="caption-speaker" class="caption-speaker"></span>
+            <p id="caption-text" class="caption-text"></p>
+          </div>
+        </div>
+
+        <div
+          id="error-banner"
+          class="error-banner"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          <p id="error-title" class="error-title">Stage assets unavailable</p>
+          <p id="error-detail" class="error-detail"></p>
+        </div>
+      </div>
+
+      <div class="transport-bar" aria-label="Playback controls">
+        <button
+          id="play-toggle"
+          class="play-button"
+          type="button"
+          aria-label="Play video"
+          aria-pressed="false"
+        >
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="6" y="4.5" width="4.5" height="15" rx="1.5" fill="currentColor" />
+            <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5" fill="currentColor" />
+          </svg>
+        </button>
+
+        <span id="time-current" class="time-label" aria-hidden="true">0:00</span>
+
+        <div class="progress-wrap">
+          <input
+            id="progress-slider"
+            class="progress-slider"
+            type="range"
+            min="0"
+            max="24"
+            step="0.05"
+            value="0"
+            aria-label="Seek playback position"
+            aria-valuemin="0"
+            aria-valuemax="24"
+            aria-valuenow="0"
+            aria-valuetext="0:00 of 0:24"
+          >
+        </div>
+
+        <span id="time-duration" class="time-label" aria-hidden="true">0:24</span>
+
+        <button
+          id="reel-toggle"
+          class="mode-button"
+          type="button"
+          aria-label="Switch to 9:16 vertical reel frame"
+          aria-pressed="false"
+          title="Toggle 9:16 reel frame (V)"
+        >
+          <span class="mode-label">9:16</span>
+        </button>
+
+        <button
+          id="captions-toggle"
+          class="cc-button"
+          type="button"
+          aria-label="Hide captions"
+          aria-pressed="true"
+          title="Toggle captions (C)"
+        >
+          <span class="cc-label">CC</span>
+        </button>
+      </div>
+    </section>
+
+    <div
+      id="language-pills"
+      class="language-pills"
+      role="group"
+      aria-label="Audio and caption language"
+    ></div>
+
+    <p id="readout-line" class="readout-line" aria-live="off"></p>
+
+    <div
+      id="live-announcer"
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <div id="fallback-audio-bank" class="sr-only" aria-hidden="true"></div>
+  </main>
+
+  <script src="stage-core.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

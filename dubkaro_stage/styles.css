@@ -1,0 +1,690 @@
+/* DubKaro Demo Stage — Apple HIG-grounded dark media stage styles.
+ * Self-contained, offline-first, zero external font or asset dependencies.
+ */
+
+:root {
+  /* Typography: SF Pro system stack + local Indic fallbacks */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu",
+    "Noto Sans Bengali", "Helvetica Neue", system-ui, sans-serif;
+
+  /* HIG Dark Mode Semantic Surfaces & Labels */
+  --bg-primary: #000000;
+  --bg-stage: #0e1015;
+  --bg-secondary: #1c1c1e;
+  --bg-tertiary: #2c2c2e;
+  --label-primary: #f5f5f7;
+  --label-secondary: rgba(235, 235, 245, 0.74); /* >= 9:1 on #000 */
+  --label-muted: rgba(235, 235, 245, 0.62);     /* >= 6.5:1 on #000 */
+  --separator: rgba(255, 255, 255, 0.14);
+  --separator-strong: rgba(255, 255, 255, 0.28);
+
+  /* Accent & Focus (high-contrast dark mode blue >= 8.5:1 on #000) */
+  --accent: #5cb8ff;
+  --accent-track: #0a84ff;
+  --focus-ring: #5cb8ff;
+
+  /* Speaker-aware caption chips (paired with explicit text labels) */
+  --speaker-1: #7cc7ff; /* >= 10:1 on dark scrim */
+  --speaker-2: #ffd60a; /* >= 13:1 on dark scrim */
+
+  /* Active pill (monochromatic per HIG color guidance over rich media) */
+  --pill-active-bg: #f5f5f7;
+  --pill-active-fg: #000000;
+  --pill-idle-bg: #1c1c1e;
+  --pill-idle-bg-hover: #2c2c2e;
+  --pill-idle-fg: #f5f5f7;
+
+  /* Caption Scrim */
+  --caption-scrim: rgba(10, 10, 12, 0.82);
+  --caption-border: rgba(255, 255, 255, 0.12);
+
+  /* 8pt Spacing Grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* HIG Radii */
+  --radius-stage: 16px;
+  --radius-caption: 12px;
+  --radius-full: 9999px;
+
+  /* Touch Target Minimum (iOS HIG) */
+  --target-min: 44px;
+
+  /* Subtle Apple-style Timing */
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+
+  /* Dynamic Type floor (never below 12px) */
+  --text-caption1: 12px;
+  --text-footnote: 13px;
+  --text-subhead: 15px;
+  --text-body: 17px;
+}
+
+@media (prefers-contrast: more), (prefers-contrast: high) {
+  :root {
+    --label-secondary: rgba(255, 255, 255, 0.92);
+    --label-muted: rgba(255, 255, 255, 0.84);
+    --separator: rgba(255, 255, 255, 0.36);
+    --separator-strong: rgba(255, 255, 255, 0.62);
+    --caption-scrim: rgba(0, 0, 0, 0.94);
+    --caption-border: rgba(255, 255, 255, 0.42);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--label-primary);
+  font-family: var(--font-system);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  color: var(--label-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visually hidden helper for screen-reader live regions and h1 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus-visible ring (WCAG + HIG keyboard navigation) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Main single-screen centered shell with safe-area padding */
+.stage-shell {
+  width: 100%;
+  max-width: min(1160px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding:
+    max(var(--space-6), env(safe-area-inset-top))
+    max(var(--space-6), env(safe-area-inset-right))
+    max(var(--space-6), env(safe-area-inset-bottom))
+    max(var(--space-6), env(safe-area-inset-left));
+}
+
+/* Hero video stage container */
+.stage-frame {
+  width: 100%;
+  max-width: min(1040px, 100%, calc((100dvh - 208px) * 16 / 9));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.video-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-stage);
+  overflow: hidden;
+  background-color: var(--bg-stage);
+  border: 1px solid var(--separator);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  margin-inline: auto;
+  transition:
+    max-width var(--duration-normal) var(--ease-out),
+    border-radius var(--duration-normal) var(--ease-out);
+}
+
+/* Quiet 9:16 reel / vertical preview frame (preserves original video ratio inside) */
+.video-viewport[data-aspect="reel"] {
+  aspect-ratio: 9 / 16;
+  max-width: min(360px, 100%, calc((100dvh - 230px) * 9 / 16));
+  border-radius: 28px;
+  border-color: var(--separator-strong);
+}
+
+.video-viewport[data-aspect="reel"] .caption-layer {
+  bottom: 24px;
+  padding-inline: 14px;
+}
+
+.video-viewport[data-aspect="reel"] .caption-box {
+  max-width: 96%;
+  padding: 8px 12px;
+}
+
+.video-viewport[data-aspect="reel"] .caption-text {
+  font-size: clamp(15px, 1.8vw, 19px);
+  line-height: 1.36;
+}
+
+/* Accessible inline error banner (never modal) */
+.error-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+  background-color: rgba(14, 16, 21, 0.94);
+  color: var(--label-primary);
+  cursor: default;
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.error-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--label-primary);
+}
+
+.error-detail {
+  max-width: 46ch;
+  font-size: var(--text-footnote);
+  line-height: 1.45;
+  color: var(--label-secondary);
+}
+
+.stage-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--bg-stage);
+}
+
+/* Caption overlay inside 16:9 stage with high-contrast scrim */
+.caption-layer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(10px, 3.6%, 28px);
+  display: flex;
+  justify-content: center;
+  padding-inline: clamp(10px, 3%, 28px);
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.caption-layer.is-hidden {
+  opacity: 0;
+}
+
+.caption-box {
+  max-width: min(92%, 780px);
+  background-color: var(--caption-scrim);
+  border: 1px solid var(--caption-border);
+  border-radius: var(--radius-caption);
+  padding: clamp(6px, 1.2vw, 12px) clamp(12px, 2vw, 20px);
+  text-align: center;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.caption-box.is-empty {
+  opacity: 0;
+}
+
+.caption-speaker {
+  display: inline-block;
+  font-size: clamp(12px, 1.15vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  color: var(--speaker-1);
+}
+
+.caption-speaker[data-speaker="speaker-2"] {
+  color: var(--speaker-2);
+}
+
+.caption-text {
+  font-size: clamp(15px, 2.15vw, 26px);
+  font-weight: 500;
+  line-height: 1.38;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+/* Compact transport bar directly beneath video (zero caption overlap at 390px) */
+.transport-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--target-min);
+}
+
+.play-button {
+  flex: 0 0 var(--target-min);
+  width: var(--target-min);
+  height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-fg);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.play-button:hover {
+  background-color: #ffffff;
+}
+
+.play-button:active {
+  transform: scale(0.95);
+}
+
+.play-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.play-button .icon-pause {
+  display: none;
+}
+
+.play-button[aria-pressed="true"] .icon-play {
+  display: none;
+}
+
+.play-button[aria-pressed="true"] .icon-pause {
+  display: block;
+}
+
+.time-label {
+  flex: 0 0 auto;
+  min-width: 38px;
+  font-size: var(--text-caption1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-secondary);
+  text-align: center;
+  user-select: none;
+}
+
+/* Slim progress bar with full 44px vertical hit region */
+.progress-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.progress-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--target-min);
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  --progress: 0%;
+}
+
+.progress-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--accent-track) 0%,
+    var(--accent-track) var(--progress),
+    rgba(255, 255, 255, 0.22) var(--progress),
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  transition: height var(--duration-fast) var(--ease-out);
+}
+
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.progress-slider:hover::-webkit-slider-thumb,
+.progress-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.progress-slider::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.progress-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--accent-track);
+}
+
+.progress-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Minimal captions & reel frame toggles (>= 44x44px hit areas) */
+.cc-button,
+.mode-button {
+  flex: 0 0 auto;
+  min-width: var(--target-min);
+  height: var(--target-min);
+  padding-inline: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--separator);
+  background-color: transparent;
+  color: var(--label-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.cc-button {
+  width: var(--target-min);
+  padding-inline: 0;
+}
+
+.cc-button:hover,
+.mode-button:hover {
+  background-color: var(--bg-secondary);
+  color: var(--label-primary);
+}
+
+.cc-button:active,
+.mode-button:active {
+  transform: scale(0.95);
+}
+
+.cc-label,
+.mode-label {
+  font-size: var(--text-caption1);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.cc-button[aria-pressed="true"],
+.mode-button[aria-pressed="true"] {
+  background-color: var(--bg-secondary);
+  border-color: var(--separator-strong);
+  color: var(--label-primary);
+}
+
+.cc-button[aria-pressed="true"] .cc-label,
+.mode-button[aria-pressed="true"] .mode-label {
+  border-bottom-color: var(--accent);
+}
+
+/* Language Pills Row (fixed icon slot + reserved semibold width => zero shift) */
+.language-pills {
+  width: 100%;
+  max-width: min(1040px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.lang-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--separator);
+  background-color: var(--pill-idle-bg);
+  color: var(--pill-idle-fg);
+  font-size: var(--text-subhead);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.lang-pill:hover {
+  background-color: var(--pill-idle-bg-hover);
+  border-color: var(--separator-strong);
+}
+
+.lang-pill:active {
+  transform: scale(0.97);
+}
+
+.lang-pill-check {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* Reserve semibold width so toggling weight never causes layout shift */
+.lang-pill-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+}
+
+.lang-pill-text::after {
+  content: attr(data-label);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Selected state communicates via fill, checkmark, weight, and underline (never color alone) */
+.lang-pill[aria-pressed="true"] {
+  background-color: var(--pill-active-bg);
+  border-color: var(--pill-active-bg);
+  color: var(--pill-active-fg);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.lang-pill[aria-pressed="true"] .lang-pill-check {
+  opacity: 1;
+}
+
+/* Quiet secondary readout line */
+.readout-line {
+  font-size: var(--text-footnote);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--label-muted);
+  text-align: center;
+  min-height: 1.4em;
+  padding-inline: var(--space-2);
+}
+
+/* Responsive phone layout (390px): symmetrical 3x2 pill grid, generous safe padding */
+@media (max-width: 560px) {
+  .stage-shell {
+    gap: var(--space-4);
+    padding:
+      max(var(--space-4), env(safe-area-inset-top))
+      max(var(--space-4), env(safe-area-inset-right))
+      max(var(--space-5), env(safe-area-inset-bottom))
+      max(var(--space-4), env(safe-area-inset-left));
+  }
+
+  .stage-frame {
+    max-width: 100%;
+    gap: var(--space-2);
+  }
+
+  .video-viewport {
+    border-radius: 12px;
+  }
+
+  .caption-layer {
+    bottom: 8px;
+    padding-inline: 8px;
+  }
+
+  .caption-box {
+    max-width: 96%;
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  .caption-speaker {
+    font-size: 12px;
+    margin-bottom: 1px;
+  }
+
+  .caption-text {
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .transport-bar {
+    gap: 6px;
+  }
+
+  .time-label {
+    min-width: 34px;
+  }
+
+  .language-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .lang-pill {
+    width: 100%;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .lang-pill-check {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Projector / large display refinement */
+@media (min-width: 1600px) {
+  .stage-frame {
+    max-width: min(1280px, 100%, calc((100dvh - 220px) * 16 / 9));
+  }
+
+  .caption-text {
+    font-size: 28px;
+  }
+}
+
+/* Honour Reduced Motion (Apple HIG Accessibility & Motion) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .play-button:active,
+  .cc-button:active,
+  .mode-button:active,
+  .lang-pill:active,
+  .progress-slider:hover::-webkit-slider-thumb,
+  .progress-slider:focus-visible::-webkit-slider-thumb {
+    transform: none;
+  }
+}

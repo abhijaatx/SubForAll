@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "title": "DubKaro Demo Stage",
+  "placeholder": true,
+  "placeholderNotice": "Seeded offline run using mocked Sarvam AI responses (Saaras v4, Mayura, Bulbul) and ffmpeg placeholder media. Swap in SARVAM_API_KEY + real hero clip for live outputs.",
+  "pipeline": {
+    "runner": "scripts/run_dubkaro_seeded.py",
+    "mode": "seeded-mock",
+    "sourceDurationSeconds": 24.0,
+    "models": {
+      "asr": "saaras:v4",
+      "translate": "mayura:v1",
+      "tts": "bulbul:v4-flash"
+    },
+    "speakerVoices": {
+      "0": "shubh_enhi_ads",
+      "1": "simran_en_customer",
+      "2": "kavya_hi_conversational",
+      "3": "ishita_hi_devotional"
+    },
+    "cacheCalls": 30,
+    "cacheHits": 0
+  },
+  "duration": 24.0,
+  "aspectRatio": "16/9",
+  "defaultLanguage": "hi",
+  "videoSrc": "assets/placeholder_hero.mp4",
+  "posterSrc": "assets/placeholder_poster.jpg",
+  "usageSummarySrc": "assets/usage_summary.json",
+  "currency": "INR",
+  "usageSummary": {
+    "currency": "INR",
+    "totalInr": 5.1,
+    "sharedSttInr": 0.3,
+    "byKindInr": {
+      "stt": 0.3,
+      "tts": 2.56,
+      "translate": 2.24
+    },
+    "calls": 30,
+    "cacheHits": 0
+  },
+  "speakers": {
+    "S1": {
+      "label": "Aarav",
+      "accent": "speaker-1"
+    },
+    "S2": {
+      "label": "Meera",
+      "accent": "speaker-2"
+    }
+  },
+  "languages": [
+    {
+      "id": "hi",
+      "code": "hi-IN",
+      "label": "हिन्दी",
+      "englishName": "Hindi",
+      "role": "original",
+      "original": true,
+      "audioSrc": "assets/audio/hi.mp3",
+      "captionsSrc": "assets/captions/hi.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/hi.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/hi.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        261.63,
+        329.63
+      ],
+      "estimatedCostInr": 0.0,
+      "costNote": "Original audio"
+    },
+    {
+      "id": "ta",
+      "code": "ta-IN",
+      "label": "தமிழ்",
+      "englishName": "Tamil",
+      "role": "dubbed",
+      "original": false,
+      "audioSrc": "assets/audio/ta.mp3",
+      "captionsSrc": "assets/captions/ta.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/ta.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/ta.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        293.66,
+        369.99
+      ],
+      "estimatedCostInr": 0.948,
+      "costNote": "Est. ₹0.95"
+    },
+    {
+      "id": "te",
+      "code": "te-IN",
+      "label": "తెలుగు",
+      "englishName": "Telugu",
+      "role": "dubbed",
+      "original": false,
+      "audioSrc": "assets/audio/te.mp3",
+      "captionsSrc": "assets/captions/te.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/te.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/te.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        329.63,
+        415.3
+      ],
+      "estimatedCostInr": 0.896,
+      "costNote": "Est. ₹0.90"
+    },
+    {
+      "id": "bn",
+      "code": "bn-IN",
+      "label": "বাংলা",
+      "englishName": "Bengali",
+      "role": "dubbed",
+      "original": false,
+      "audioSrc": "assets/audio/bn.mp3",
+      "captionsSrc": "assets/captions/bn.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/bn.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/bn.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        349.23,
+        440.0
+      ],
+      "estimatedCostInr": 0.912,
+      "costNote": "Est. ₹0.91"
+    },
+    {
+      "id": "mr",
+      "code": "mr-IN",
+      "label": "मराठी",
+      "englishName": "Marathi",
+      "role": "dubbed",
+      "original": false,
+      "audioSrc": "assets/audio/mr.mp3",
+      "captionsSrc": "assets/captions/mr.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/mr.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/mr.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        392.0,
+        493.88
+      ],
+      "estimatedCostInr": 0.898,
+      "costNote": "Est. ₹0.90"
+    },
+    {
+      "id": "en",
+      "code": "en-IN",
+      "label": "English",
+      "englishName": "English",
+      "role": "dubbed",
+      "original": false,
+      "audioSrc": "assets/audio/en.mp3",
+      "captionsSrc": "assets/captions/en.json",
+      "srtPath": "../output/dubkaro_seeded/subtitles/en.srt",
+      "vttPath": "../output/dubkaro_seeded/subtitles/en.vtt",
+      "voices": {
+        "S1": "shubh_enhi_ads",
+        "S2": "simran_en_customer"
+      },
+      "placeholder": true,
+      "placeholderToneHz": [
+        440.0,
+        554.37
+      ],
+      "estimatedCostInr": 1.004,
+      "costNote": "Est. ₹1.00"
+    }
+  ]
+}

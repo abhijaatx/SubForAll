@@ -1,0 +1,295 @@
+# * Settings marked with * are advanced settings that won't appear in the Streamlit page and can only be modified manually in config.py
+# recommend to set in streamlit page
+# -------------------
+# version: "3.2.0"
+# author: "Huanshere"
+# -------------------
+
+## ======================== Basic Settings ======================== ##
+
+display_language: "zh-CN"
+
+# API settings
+api:
+  key: 'YOUR_API_KEY'
+  base_url: 'https://api.openlux.ai/v1'
+  model: 'gpt-6-luna'
+  llm_support_json: false
+# *Number of LLM multi-threaded accesses, set to 1 if using local LLM
+max_workers: 4
+
+# Language settings, written into the prompt, can be described in natural language
+target_language: 'ta-IN'
+# Translation provider: "llm" (upstream VideoLingo), "sarvam" (Mayura / Sarvam Translate), or "auto" (Sarvam for Indic targets)
+translate_provider: 'auto'
+
+# Whether to use Demucs for vocal separation before transcription
+demucs: false
+
+whisper:
+  # Recognition language ISO 639-1, or "auto"
+  language: 'hi'
+  detected_language: 'hi'
+  # Recognition runtime: "sarvam" (DubKaro default, Saaras v4 Batch), "local", "elevenlabs" or "mai" (MAI-Transcribe-2).
+  runtime: 'sarvam'
+  # Local ASR backend: "qwen" (default: Qwen3-ASR + Qwen3-ForcedAligner-0.6B) or "whisperx".
+  # whisperx is not installed by the installer. Install its packages yourself from
+  # docs/pages/docs/whisperx-manual.en-US.md, then set backend to whisperx.
+  backend: 'qwen'
+  # *Qwen3-ASR size: "1.7b" (more accurate) or "0.6b" (faster, less memory)
+  qwen_model: '1.7b'
+  # *Qwen engine: "auto" (MLX on Apple Silicon, qwen-asr/transformers elsewhere), "mlx", "transformers"
+  # or "audiocpp" (optional: a running audio.cpp server, see the start guide; never chosen by auto)
+  qwen_engine: 'auto'
+  # *audio.cpp server address, used only when qwen_engine is "audiocpp"
+  audiocpp_url: 'http://127.0.0.1:8080'
+  # *WhisperX only: large-v3. A name containing "turbo" (including large-v3-turbo) is
+  # rewritten to large-v3 before loading. For zh, WhisperX forces Belle/large-v3 and ignores this.
+  model: 'large-v3'
+  # ElevenLabs API key (experimental)
+  elevenlabs_api_key: 'your_elevenlabs_api_key'
+  # Azure Speech key and region for optional MAI-Transcribe-2. Leave the region
+  # empty to detect it from the key, or enter a region/resource endpoint in the UI.
+  mai_api_key: ''
+  mai_region: ''
+  # MAI provider: "azure" (default for existing MAI users) or "openrouter".
+  mai_provider: 'azure'
+  # OpenRouter API key for optional MAI-Transcribe-2 via OpenRouter.
+  mai_openrouter_api_key: ''
+
+# Whether to burn subtitles into the video
+burn_subtitles: true
+
+## ======================== Advanced Settings ======================== ##
+# *🔬 h264_nvenc GPU acceleration for ffmpeg, make sure your GPU supports it
+ffmpeg_gpu: false
+
+# *Youtube settings
+youtube:
+  cookies_path: ''
+
+# *Default resolution for downloading YouTube videos [360, 1080, best]
+ytb_resolution: '1080'
+
+subtitle:
+  # *Maximum width of a subtitle line as it is drawn: a Latin letter is about 1 and 80 is one full
+  # *landscape row (about 35 Chinese characters on the source row). The source line has to fit one row;
+  # *the translation, set larger, may wrap to two rows and is split above about 1.65 rows (46 Chinese characters, 130 Latin letters)
+  max_length: 80
+  # *Multiplies the width of the translation in that check: above 1 splits translations sooner
+  target_multiplier: 1.0
+  # *Subtitles burned into the subtitle video and into the dubbed video [bilingual, translation, source]
+  sub_video_subtitles: 'bilingual'
+  dub_video_subtitles: 'translation'
+  # *Style of the burned-in subtitles. Colors are &HBBGGRR, &HAABBGGRR (AA is the transparency) or #RRGGBB.
+  # *An empty font_name uses the built-in typesetting: a font and size for each language, fetched into fonts/;
+  # *font_size then scales it (15 and 17 are its own sizes) and margin_v is not used. A font name sets every language in that font
+  style:
+    source:
+      font_name: ''
+      font_size: 15
+      font_color: '&HFFFFFF'
+      outline_color: '&H000000'
+      outline_width: 1
+    translation:
+      font_name: ''
+      font_size: 17
+      font_color: '&H00FFFF'
+      outline_color: '&H000000'
+      outline_width: 1
+      back_color: '&H33000000'
+      margin_v: 27
+
+# *Summary length, set low to 2k if using local LLM
+summary_length: 8000
+
+# *Maximum number of words for the first rough cut, below 18 will cut too finely affecting translation, above 22 is too long and will make subsequent subtitle splitting difficult to align
+max_split_length: 20
+
+# *Whether to reflect the translation result in the original text
+reflect_translate: true
+
+# *Style of the translation in your own words, e.g. 'colloquial, short sentences'. Empty = no extra requirement
+translation_style: ''
+
+# *Whether to pause after extracting professional terms and before translation, allowing users to manually adjust the terminology table output\log\terminology.json
+pause_before_translate: false
+
+# *Whether to pause after the translation and before the subtitles are generated, allowing users to manually adjust the Translation column of output\log\translation_results.xlsx
+pause_after_translate: false
+
+## ======================== Dubbing Settings ======================== ##
+# TTS selection [sarvam, edge_tts, openai_tts, fish_audio, f5tts, sf_fish_tts, sf_cosyvoice2, gpt_sovits, custom_tts]
+tts_method: 'sarvam'
+
+# Sarvam AI (DubKaro): API key is read strictly from SARVAM_API_KEY env var (never stored here).
+sarvam:
+  # Demo target languages for DubKaro batch workflows
+  target_languages:
+    - 'ta-IN'
+    - 'te-IN'
+    - 'bn-IN'
+    - 'mr-IN'
+    - 'kn-IN'
+    - 'en-IN'
+  asr:
+    # Saaras v4 Batch API (diarization + word timestamps)
+    model: 'saaras:v4'
+    mode: 'transcribe'
+    with_diarization: true
+    timestamp_granularity: 'word'
+    # Optional speaker count hint (1-20) to avoid splitting one speaker into two
+    num_speakers: null
+    # Optional domain keyterms (<=50 items, <=64 chars each)
+    keyterms: []
+  translate:
+    enabled: true
+    # mayura:v1 (11 langs, colloquial/formal/code-mixed) or sarvam-translate:v1 (22 langs, formal only)
+    model: 'mayura:v1'
+    # formal | modern-colloquial | classic-colloquial | code-mixed
+    mode: 'modern-colloquial'
+    numerals_format: 'international'
+    output_script: null
+    speaker_gender: null
+    # Keep false to avoid requiring an OpenAI-compatible LLM key during Sarvam-only runs
+    llm_trim: false
+  tts:
+    # bulbul:v4-flash (persona IDs <name>_<lang>_<style>) or bulbul:v3 (classic names)
+    model: 'bulbul:v4-flash'
+    # Override or leave null to follow target_language
+    language_code: null
+    pace: 1.0
+    sample_rate: 24000
+    output_audio_codec: 'wav'
+    enable_preprocessing: true
+    # Consistent speaker -> Bulbul voice mapping across target languages
+    default_voice: 'shubh_enhi_ads'
+    speaker_voices:
+      '0': 'shubh_enhi_ads'
+      '1': 'simran_en_customer'
+      '2': 'kavya_hi_conversational'
+      '3': 'ishita_hi_devotional'
+
+# SiliconFlow FishTTS
+sf_fish_tts:
+  # SiliconFlow API key
+  api_key: 'YOUR_API_KEY'
+  # only for mode "preset"
+  voice: 'anna'
+  # *only for mode "custom", dont set manually
+  custom_name: ''
+  voice_id: ''
+  # preset, custom, dynamic
+  mode: "preset"
+
+# OpenAI TTS: the speech endpoint of OpenLux, or of another service with the API of OpenAI
+# OpenRouter uses a separate key and fixed Gemini Flash/Kore preset; legacy settings remain independent.
+openai_tts:
+  provider: 'openlux'
+  openrouter_api_key: ''
+  openrouter_voice: 'Kore'
+  api_key: 'YOUR_302_API_KEY'
+  voice: 'alloy'
+  # *Base URL and model of the speech endpoint
+  base_url: 'https://api.openlux.ai/v1'
+  model: 'gpt-4o-mini-tts'
+
+# Fish Audio, the official API (https://fish.audio)
+fish_audio:
+  api_key: 'YOUR_FISH_AUDIO_KEY'
+  # clone: the voice of the video is cloned; preset: the fixed voice of voice_id
+  mode: 'clone'
+  # The voice of the mode "preset": the ID of a voice of fish.audio, the last part of the address of its page
+  voice_id: '74c6aba5cbf94a15bbdc547ffce5cb38'
+  # The voices that the page offers by name. Add the voices of fish.audio that you like: name and ID
+  voices:
+    '语彤 Yutong (中文, female)': '74c6aba5cbf94a15bbdc547ffce5cb38'
+    '浩然 Haoran (中文, male)': 'd675c275d1d44e57b4ef3840c5a23209'
+  # *s2.1-pro, s2-pro or s1
+  model: 's2.1-pro'
+
+# SiliconFlow CosyVoice2 Clone
+sf_cosyvoice2:
+  api_key: 'YOUR_SF_KEY'
+
+# Edge TTS configuration
+edge_tts:
+  voice: 'zh-CN-XiaoxiaoNeural'
+
+# SoVITS configuration
+gpt_sovits:
+  character: 'Huanyuv2'
+  refer_mode: 3
+
+# F5-TTS, 302.ai API only: the voice of the video is cloned
+f5tts:
+  302_api: 'YOUR_302_API_KEY'
+
+# *Audio speed range
+speed_factor:
+  min: 1
+  accept: 1.2 # Maximum acceptable speed
+  max: 1.4
+
+# *Merge audio configuration
+min_subtitle_duration: 2.5 # Minimum subtitle duration, will be forcibly extended
+min_trim_duration: 3.5 # Subtitles shorter than this value won't be split
+tolerance: 1.5 # Allowed extension time to the next subtitle
+
+# *Raw audio extraction quality (raw.mp3). Demucs vocals and voice-clone reference clips inherit this bandwidth;
+# *16000 caps them near 7 kHz. v2.2.1 used 32000 / 128k. Existing output/audio/raw.mp3 is not re-extracted.
+audio:
+  raw_sample_rate: 32000
+  raw_bitrate: '128k'
+
+
+
+
+
+## ======================== Additional settings ======================== ##
+
+# Whisper model directory
+model_dir: './_model_cache'
+
+# Supported upload video formats
+allowed_video_formats:
+- 'mp4'
+- 'mov'
+- 'avi'
+- 'mkv'
+- 'flv'
+- 'wmv'
+- 'webm'
+
+allowed_audio_formats:
+- 'wav'
+- 'mp3'
+- 'flac'
+- 'm4a'
+
+# Spacy models. Other languages use built-in defaults (ko, pt, nl, sv, da, fi, pl, el, ro, mk)
+# or, without a spaCy pipeline (e.g. ar, th, vi), punctuation-only sentence splitting.
+spacy_model_map:
+  en: 'en_core_web_md'
+  ru: 'ru_core_news_md'
+  fr: 'fr_core_news_md'
+  ja: 'ja_core_news_md'
+  es: 'es_core_news_md'
+  de: 'de_core_news_md'
+  it: 'it_core_news_md'
+  zh: 'zh_core_web_md'
+
+# Word joiners. Languages not listed: zh/yue/ja/th/lo/km/my/bo join without spaces, all others with spaces.
+# Languages that use space as separator
+language_split_with_space:
+- 'en'
+- 'es'
+- 'fr'
+- 'de'
+- 'it'
+- 'ru'
+
+# Languages that do not use space as separator
+language_split_without_space:
+- 'zh'
+- 'ja'

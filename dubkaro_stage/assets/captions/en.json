@@ -1,0 +1,282 @@
+{
+  "language": "en",
+  "languageCode": "en-IN",
+  "placeholder": true,
+  "generatedBy": "scripts/run_dubkaro_seeded.py",
+  "voices": {
+    "S1": "shubh_enhi_ads",
+    "S2": "simran_en_customer"
+  },
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "speakerKey": "0",
+      "text": "Honestly Meera, the morning doesn’t even start without this chai!",
+      "words": [
+        {
+          "word": "Honestly",
+          "start": 0.4,
+          "end": 1.143
+        },
+        {
+          "word": "Meera,",
+          "start": 1.143,
+          "end": 1.7
+        },
+        {
+          "word": "the",
+          "start": 1.7,
+          "end": 1.979
+        },
+        {
+          "word": "morning",
+          "start": 1.979,
+          "end": 2.629
+        },
+        {
+          "word": "doesn’t",
+          "start": 2.629,
+          "end": 3.279
+        },
+        {
+          "word": "even",
+          "start": 3.279,
+          "end": 3.65
+        },
+        {
+          "word": "start",
+          "start": 3.65,
+          "end": 4.114
+        },
+        {
+          "word": "without",
+          "start": 4.114,
+          "end": 4.764
+        },
+        {
+          "word": "this",
+          "start": 4.764,
+          "end": 5.135
+        },
+        {
+          "word": "chai!",
+          "start": 5.135,
+          "end": 5.6
+        }
+      ]
+    },
+    {
+      "start": 6.0,
+      "end": 11.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "speakerKey": "1",
+      "text": "True — though did he skip the ginger today, or am I just distracted?",
+      "words": [
+        {
+          "word": "True",
+          "start": 6.0,
+          "end": 6.393
+        },
+        {
+          "word": "—",
+          "start": 6.393,
+          "end": 6.491
+        },
+        {
+          "word": "though",
+          "start": 6.491,
+          "end": 7.08
+        },
+        {
+          "word": "did",
+          "start": 7.08,
+          "end": 7.375
+        },
+        {
+          "word": "he",
+          "start": 7.375,
+          "end": 7.571
+        },
+        {
+          "word": "skip",
+          "start": 7.571,
+          "end": 7.964
+        },
+        {
+          "word": "the",
+          "start": 7.964,
+          "end": 8.259
+        },
+        {
+          "word": "ginger",
+          "start": 8.259,
+          "end": 8.848
+        },
+        {
+          "word": "today,",
+          "start": 8.848,
+          "end": 9.437
+        },
+        {
+          "word": "or",
+          "start": 9.437,
+          "end": 9.633
+        },
+        {
+          "word": "am",
+          "start": 9.633,
+          "end": 9.829
+        },
+        {
+          "word": "I",
+          "start": 9.829,
+          "end": 9.927
+        },
+        {
+          "word": "just",
+          "start": 9.927,
+          "end": 10.32
+        },
+        {
+          "word": "distracted?",
+          "start": 10.32,
+          "end": 11.4
+        }
+      ]
+    },
+    {
+      "start": 11.8,
+      "end": 17.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "speakerKey": "0",
+      "text": "You were staring at your phone — I already finished the real work!",
+      "words": [
+        {
+          "word": "You",
+          "start": 11.8,
+          "end": 12.122
+        },
+        {
+          "word": "were",
+          "start": 12.122,
+          "end": 12.552
+        },
+        {
+          "word": "staring",
+          "start": 12.552,
+          "end": 13.304
+        },
+        {
+          "word": "at",
+          "start": 13.304,
+          "end": 13.519
+        },
+        {
+          "word": "your",
+          "start": 13.519,
+          "end": 13.949
+        },
+        {
+          "word": "phone",
+          "start": 13.949,
+          "end": 14.486
+        },
+        {
+          "word": "—",
+          "start": 14.486,
+          "end": 14.593
+        },
+        {
+          "word": "I",
+          "start": 14.593,
+          "end": 14.7
+        },
+        {
+          "word": "already",
+          "start": 14.7,
+          "end": 15.452
+        },
+        {
+          "word": "finished",
+          "start": 15.452,
+          "end": 16.311
+        },
+        {
+          "word": "the",
+          "start": 16.311,
+          "end": 16.633
+        },
+        {
+          "word": "real",
+          "start": 16.633,
+          "end": 17.063
+        },
+        {
+          "word": "work!",
+          "start": 17.063,
+          "end": 17.6
+        }
+      ]
+    },
+    {
+      "start": 18.0,
+      "end": 23.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "speakerKey": "1",
+      "text": "Oh really? Then today’s chai is officially on me!",
+      "words": [
+        {
+          "word": "Oh",
+          "start": 18.0,
+          "end": 18.263
+        },
+        {
+          "word": "really?",
+          "start": 18.263,
+          "end": 19.185
+        },
+        {
+          "word": "Then",
+          "start": 19.185,
+          "end": 19.712
+        },
+        {
+          "word": "today’s",
+          "start": 19.712,
+          "end": 20.634
+        },
+        {
+          "word": "chai",
+          "start": 20.634,
+          "end": 21.161
+        },
+        {
+          "word": "is",
+          "start": 21.161,
+          "end": 21.424
+        },
+        {
+          "word": "officially",
+          "start": 21.424,
+          "end": 22.741
+        },
+        {
+          "word": "on",
+          "start": 22.741,
+          "end": 23.004
+        },
+        {
+          "word": "me!",
+          "start": 23.004,
+          "end": 23.4
+        }
+      ]
+    }
+  ]
+}

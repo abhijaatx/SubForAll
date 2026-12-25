@@ -1,0 +1,203 @@
+{
+  "fixtureVersion": 1,
+  "placeholder": true,
+  "description": "Seeded mock Sarvam AI API response fixture for offline end-to-end DubKaro pipeline runs (no SARVAM_API_KEY or live network calls required).",
+  "sourceVideo": "dubkaro_stage/assets/placeholder_hero.mp4",
+  "sourcePoster": "dubkaro_stage/assets/placeholder_poster.jpg",
+  "durationSeconds": 24.0,
+  "sourceLanguage": "hi-IN",
+  "speakers": {
+    "0": {
+      "id": "S1",
+      "label": "Aarav",
+      "accent": "speaker-1",
+      "expectedVoiceV4": "shubh_enhi_ads"
+    },
+    "1": {
+      "id": "S2",
+      "label": "Meera",
+      "accent": "speaker-2",
+      "expectedVoiceV4": "simran_en_customer"
+    }
+  },
+  "saarasBatchResponse": {
+    "language_code": "hi-IN",
+    "transcript": "अरे मीरा, यहाँ की चाय के बिना तो सुबह शुरू ही नहीं होती! बिलकुल सही, पर आज भैया ने अदरक कम डाला या मेरा ध्यान कहीं और है? ध्यान तुम्हारा फोन पर था — असली काम तो मैंने पूरा कर दिया! अच्छा जी? फिर आज की चाय मेरी तरफ़ से पक्की!",
+    "diarized_transcript": {
+      "entries": [
+        {
+          "speaker_id": "0",
+          "start_time_seconds": 0.4,
+          "end_time_seconds": 5.6,
+          "transcript": "अरे मीरा, यहाँ की चाय के बिना तो सुबह शुरू ही नहीं होती!"
+        },
+        {
+          "speaker_id": "1",
+          "start_time_seconds": 6.0,
+          "end_time_seconds": 11.4,
+          "transcript": "बिलकुल सही, पर आज भैया ने अदरक कम डाला या मेरा ध्यान कहीं और है?"
+        },
+        {
+          "speaker_id": "0",
+          "start_time_seconds": 11.8,
+          "end_time_seconds": 17.6,
+          "transcript": "ध्यान तुम्हारा फोन पर था — असली काम तो मैंने पूरा कर दिया!"
+        },
+        {
+          "speaker_id": "1",
+          "start_time_seconds": 18.0,
+          "end_time_seconds": 23.4,
+          "transcript": "अच्छा जी? फिर आज की चाय मेरी तरफ़ से पक्की!"
+        }
+      ]
+    },
+    "words": [
+      { "text": "अरे", "start": 0.4, "end": 0.78, "speaker_id": "0" },
+      { "text": "मीरा,", "start": 0.8, "end": 1.25, "speaker_id": "0" },
+      { "text": "यहाँ", "start": 1.28, "end": 1.65, "speaker_id": "0" },
+      { "text": "की", "start": 1.67, "end": 1.88, "speaker_id": "0" },
+      { "text": "चाय", "start": 1.9, "end": 2.28, "speaker_id": "0" },
+      { "text": "के", "start": 2.3, "end": 2.52, "speaker_id": "0" },
+      { "text": "बिना", "start": 2.55, "end": 2.95, "speaker_id": "0" },
+      { "text": "तो", "start": 2.98, "end": 3.22, "speaker_id": "0" },
+      { "text": "सुबह", "start": 3.25, "end": 3.72, "speaker_id": "0" },
+      { "text": "शुरू", "start": 3.75, "end": 4.2, "speaker_id": "0" },
+      { "text": "ही", "start": 4.22, "end": 4.46, "speaker_id": "0" },
+      { "text": "नहीं", "start": 4.5, "end": 4.95, "speaker_id": "0" },
+      { "text": "होती!", "start": 4.98, "end": 5.58, "speaker_id": "0" },
+
+      { "text": "बिलकुल", "start": 6.0, "end": 6.48, "speaker_id": "1" },
+      { "text": "सही,", "start": 6.5, "end": 6.9, "speaker_id": "1" },
+      { "text": "पर", "start": 6.94, "end": 7.18, "speaker_id": "1" },
+      { "text": "आज", "start": 7.2, "end": 7.5, "speaker_id": "1" },
+      { "text": "भैया", "start": 7.52, "end": 7.9, "speaker_id": "1" },
+      { "text": "ने", "start": 7.92, "end": 8.12, "speaker_id": "1" },
+      { "text": "अदरक", "start": 8.15, "end": 8.58, "speaker_id": "1" },
+      { "text": "कम", "start": 8.6, "end": 8.85, "speaker_id": "1" },
+      { "text": "डाला", "start": 8.88, "end": 9.25, "speaker_id": "1" },
+      { "text": "या", "start": 9.28, "end": 9.48, "speaker_id": "1" },
+      { "text": "मेरा", "start": 9.5, "end": 9.85, "speaker_id": "1" },
+      { "text": "ध्यान", "start": 9.88, "end": 10.3, "speaker_id": "1" },
+      { "text": "कहीं", "start": 10.32, "end": 10.7, "speaker_id": "1" },
+      { "text": "और", "start": 10.72, "end": 11.05, "speaker_id": "1" },
+      { "text": "है?", "start": 11.08, "end": 11.38, "speaker_id": "1" },
+
+      { "text": "ध्यान", "start": 11.8, "end": 12.25, "speaker_id": "0" },
+      { "text": "तुम्हारा", "start": 12.28, "end": 12.82, "speaker_id": "0" },
+      { "text": "फोन", "start": 12.85, "end": 13.28, "speaker_id": "0" },
+      { "text": "पर", "start": 13.3, "end": 13.56, "speaker_id": "0" },
+      { "text": "था", "start": 13.58, "end": 13.86, "speaker_id": "0" },
+      { "text": "—", "start": 13.9, "end": 14.1, "speaker_id": "0" },
+      { "text": "असली", "start": 14.15, "end": 14.62, "speaker_id": "0" },
+      { "text": "काम", "start": 14.65, "end": 15.05, "speaker_id": "0" },
+      { "text": "तो", "start": 15.08, "end": 15.32, "speaker_id": "0" },
+      { "text": "मैंने", "start": 15.35, "end": 15.85, "speaker_id": "0" },
+      { "text": "पूरा", "start": 15.88, "end": 16.4, "speaker_id": "0" },
+      { "text": "कर", "start": 16.42, "end": 16.82, "speaker_id": "0" },
+      { "text": "दिया!", "start": 16.85, "end": 17.58, "speaker_id": "0" },
+
+      { "text": "अच्छा", "start": 18.0, "end": 18.6, "speaker_id": "1" },
+      { "text": "जी?", "start": 18.65, "end": 19.15, "speaker_id": "1" },
+      { "text": "फिर", "start": 19.25, "end": 19.65, "speaker_id": "1" },
+      { "text": "आज", "start": 19.68, "end": 20.1, "speaker_id": "1" },
+      { "text": "की", "start": 20.12, "end": 20.42, "speaker_id": "1" },
+      { "text": "चाय", "start": 20.45, "end": 20.95, "speaker_id": "1" },
+      { "text": "मेरी", "start": 20.98, "end": 21.55, "speaker_id": "1" },
+      { "text": "तरफ़", "start": 21.58, "end": 22.15, "speaker_id": "1" },
+      { "text": "से", "start": 22.18, "end": 22.55, "speaker_id": "1" },
+      { "text": "पक्की!", "start": 22.6, "end": 23.38, "speaker_id": "1" }
+    ]
+  },
+  "languages": [
+    {
+      "id": "hi",
+      "code": "hi-IN",
+      "label": "हिन्दी",
+      "englishName": "Hindi",
+      "role": "original",
+      "original": true,
+      "placeholderToneHz": [261.63, 329.63],
+      "translations": [
+        "अरे मीरा, यहाँ की चाय के बिना तो सुबह शुरू ही नहीं होती!",
+        "बिलकुल सही, पर आज भैया ने अदरक कम डाला या मेरा ध्यान कहीं और है?",
+        "ध्यान तुम्हारा फोन पर था — असली काम तो मैंने पूरा कर दिया!",
+        "अच्छा जी? फिर आज की चाय मेरी तरफ़ से पक्की!"
+      ]
+    },
+    {
+      "id": "ta",
+      "code": "ta-IN",
+      "label": "தமிழ்",
+      "englishName": "Tamil",
+      "role": "dubbed",
+      "original": false,
+      "placeholderToneHz": [293.66, 369.99],
+      "translations": [
+        "அரே மீரா, இந்த டீ இல்லாம காலை நேரமே தொடங்காது!",
+        "சரிதான், ஆனா இன்னைக்கு இஞ்சி கம்மியா இல்ல என் கவனம் வேற எங்கேயோ இருக்கா?",
+        "உன் கவனம் போன்ல இருந்தது — முக்கிய வேலையை நான் முடிச்சுட்டேன்!",
+        "அப்படியா? அப்போ இன்னைக்கு டீ என் செலவுல!"
+      ]
+    },
+    {
+      "id": "te",
+      "code": "te-IN",
+      "label": "తెలుగు",
+      "englishName": "Telugu",
+      "role": "dubbed",
+      "original": false,
+      "placeholderToneHz": [329.63, 415.3],
+      "translations": [
+        "అరే మీరా, ఈ ఛాయ్ లేకుండా ఉదయం మొదలవ్వదే!",
+        "నిజమే, కానీ ఈరోజు అల్లం తక్కువైందా లేక నా ధ్యాస వేరే చోట ఉందా?",
+        "నీ ధ్యాస ఫోన్‌లో ఉంది — అసలు పని నేనే పూర్తి చేశాను!",
+        "అలాగా? అయితే ఈరోజు ఛాయ్ నా తరఫున ఫిక్స్!"
+      ]
+    },
+    {
+      "id": "bn",
+      "code": "bn-IN",
+      "label": "বাংলা",
+      "englishName": "Bengali",
+      "role": "dubbed",
+      "original": false,
+      "placeholderToneHz": [349.23, 440.0],
+      "translations": [
+        "আরে মীরা, এখানকার চা ছাড়া তো সকালটাই শুরু হয় না!",
+        "একদম ঠিক, কিন্তু আজ আদা কম পড়েছে নাকি আমার মন অন্য কোথাও?",
+        "তোমার মন ছিল ফোনে — আসল কাজটা তো আমিই সেরে ফেললাম!",
+        "তাই নাকি? তাহলে আজকের চা আমার তরফ থেকে পাকা!"
+      ]
+    },
+    {
+      "id": "mr",
+      "code": "mr-IN",
+      "label": "मराठी",
+      "englishName": "Marathi",
+      "role": "dubbed",
+      "original": false,
+      "placeholderToneHz": [392.0, 493.88],
+      "translations": [
+        "अरे मीरा, इथल्या चहाशिवाय तर सकाळ सुरूच होत नाही!",
+        "अगदी खरं, पण आज आलं कमी पडलंय की माझं लक्ष कुठेतरी दुसरंच आहे?",
+        "तुझं लक्ष फोनवर होतं — खरं काम तर मीच पूर्ण केलं!",
+        "खरंच? मग आजचा चहा माझ्याकडून नक्की!"
+      ]
+    },
+    {
+      "id": "en",
+      "code": "en-IN",
+      "label": "English",
+      "englishName": "English",
+      "role": "dubbed",
+      "original": false,
+      "placeholderToneHz": [440.0, 554.37],
+      "translations": [
+        "Honestly Meera, the morning doesn’t even start without this chai!",
+        "True — though did he skip the ginger today, or am I just distracted?",
+        "You were staring at your phone — I already finished the real work!",
+        "Oh really? Then today’s chai is officially on me!"
+      ]
+    }
+  ]
+}

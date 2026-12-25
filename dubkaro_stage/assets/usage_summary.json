@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "sourceLog": "usage.jsonl",
+  "currency": "INR",
+  "calls": 30,
+  "cacheHits": 0,
+  "byKindInr": {
+    "stt": 0.3,
+    "tts": 2.56,
+    "translate": 2.24
+  },
+  "sharedSttInr": 0.3,
+  "sharedSttPerDubInr": 0.06,
+  "directByLangInr": {
+    "hi-IN": 0.442,
+    "ta-IN": 0.888,
+    "te-IN": 0.836,
+    "bn-IN": 0.852,
+    "mr-IN": 0.838,
+    "en-IN": 0.944
+  },
+  "allocatedByLangInr": {
+    "hi-IN": 0.0,
+    "ta-IN": 0.948,
+    "te-IN": 0.896,
+    "bn-IN": 0.912,
+    "mr-IN": 0.898,
+    "en-IN": 1.004
+  },
+  "totalInr": 5.1,
+  "placeholder": true,
+  "models": {
+    "asr": "saaras:v4",
+    "translate": "mayura:v1",
+    "tts": "bulbul:v4-flash"
+  }
+}
