@@ -83,8 +83,10 @@ Saaras Batch ASR, Mayura translation, and the full seeded pipeline
 
 ## Sarvam products used
 
-Saaras v4 (diarized STT) · Mayura (translation) · Sarvam Translate
-(translation beyond Mayura's set) · Bulbul (per-speaker TTS).
+Seven Sarvam products: Saaras v4 (diarized STT) · Mayura (translation) ·
+Sarvam Translate (beyond Mayura's set) · Bulbul (per-speaker TTS) ·
+Transliteration (Roman-script captions) · Language Identification
+(source-language detection) · Sarvam-105B (per-language titles).
 
 ## Status
 
