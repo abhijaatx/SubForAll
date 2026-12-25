@@ -1,0 +1,35 @@
+{
+  "language": "pa",
+  "languageCode": "pa-IN",
+  "placeholder": true,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "ਅਰੇ ਮੀਰਾ, ਇੱਥੋਂ ਦੀ ਚਾਹ ਤੋਂ ਬਿਨਾਂ ਸਵੇਰ ਸ਼ੁਰੂ ਹੀ ਨਹੀਂ ਹੁੰਦੀ!"
+    },
+    {
+      "start": 6.0,
+      "end": 11.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "ਬਿਲਕੁਲ ਸਹੀ, ਪਰ ਅੱਜ ਭਾਅ ਨੇ ਅਦਰਕ ਘੱਟ ਪਾਇਆ ਜਾਂ ਮੇਰਾ ਧਿਆਨ ਕਿਤੇ ਹੋਰ ਹੈ?"
+    },
+    {
+      "start": 11.8,
+      "end": 17.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "ਤੇਰਾ ਧਿਆਨ ਫ਼ੋਨ 'ਤੇ ਸੀ — ਅਸਲੀ ਕੰਮ ਤਾਂ ਮੈਂ ਪੂਰਾ ਕਰ ਦਿੱਤਾ!"
+    },
+    {
+      "start": 18.0,
+      "end": 23.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "ਅੱਛਾ ਜੀ? ਫਿਰ ਅੱਜ ਦੀ ਚਾਹ ਮੇਰੇ ਵੱਲੋਂ ਪੱਕੀ!"
+    }
+  ]
+}

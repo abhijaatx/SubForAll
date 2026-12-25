@@ -8,7 +8,7 @@ Built for the Sarvam Year-End Hackathon, 25–30 December 2026.
 
 The demo is the product: one stage, one video, and language pills that switch
 the dubbed audio and captions **mid-playback** — no restart, no spinner.
-हिन्दी · தமிழ் · తెలుగు · বাংলা · मराठी · English.
+हिन्दी · தமிழ் · తెలుగు · বাংলা · मराठी · ಕನ್ನಡ · മലയാളം · ગુજરાતી · ਪੰਜਾਬੀ · اردو · English — 10 Indian languages plus English.
 
 ## What it does
 
@@ -80,6 +80,11 @@ Saaras Batch ASR, Mayura translation, and the full seeded pipeline
 | `scripts/run_dubkaro_seeded.py` | End-to-end seeded pipeline runner |
 | `fixtures/` | Mocked Sarvam responses for offline runs |
 | `SPIKE_NOTES.md` | Verified Sarvam API contracts and live-run steps |
+
+## Sarvam products used
+
+Saaras v4 (diarized STT) · Mayura (translation) · Sarvam Translate
+(translation beyond Mayura's set) · Bulbul (per-speaker TTS).
 
 ## Status
 

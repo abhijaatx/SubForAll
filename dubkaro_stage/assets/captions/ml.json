@@ -1,0 +1,35 @@
+{
+  "language": "ml",
+  "languageCode": "ml-IN",
+  "placeholder": true,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "അരേ മീര, ഇവിടത്തെ ചായ ഇല്ലാതെ രാവിലെ തുടങ്ങില്ല!"
+    },
+    {
+      "start": 6.0,
+      "end": 11.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "ശരിയാണ്, പക്ഷേ ഇന്ന് ചേട്ടൻ ഇഞ്ചി കുറച്ചിട്ടോ അതോ എന്റെ ശ്രദ്ധ വേറെ എവിടെയോ ആണോ?"
+    },
+    {
+      "start": 11.8,
+      "end": 17.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "നിന്റെ ശ്രദ്ധ ഫോണിലായിരുന്നു — പ്രധാന ജോലി ഞാൻ തീർത്തു!"
+    },
+    {
+      "start": 18.0,
+      "end": 23.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "അങ്ങനെയോ? എങ്കിൽ ഇന്നത്തെ ചായ എന്റെ ചെലവിൽ ഉറപ്പ്!"
+    }
+  ]
+}

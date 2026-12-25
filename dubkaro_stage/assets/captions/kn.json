@@ -1,0 +1,35 @@
+{
+  "language": "kn",
+  "languageCode": "kn-IN",
+  "placeholder": true,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "ಅರೇ ಮೀರಾ, ಇಲ್ಲಿಯ ಚಹಾ ಇಲ್ಲದೆ ಬೆಳಗ್ಗೆ ಶುರುವೇ ಆಗಲ್ಲ!"
+    },
+    {
+      "start": 6.0,
+      "end": 11.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "ನಿಜ, ಆದರೆ ಇವತ್ತು ಅಣ್ಣ ಶುಂಠಿ ಕಡಿಮೆ ಹಾಕಿದ್ರಾ ಅಥವಾ ನನ್ನ ಗಮನ ಬೇರೆಲ್ಲೋ ಇದೆಯಾ?"
+    },
+    {
+      "start": 11.8,
+      "end": 17.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "ನಿನ್ನ ಗಮನ ಫೋನ್ ಮೇಲೆ ಇತ್ತು — ಮುಖ್ಯ ಕೆಲಸ ನಾನು ಮುಗಿಸಿದೆ!"
+    },
+    {
+      "start": 18.0,
+      "end": 23.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "ಹೌದಾ? ಹಾಗಾದ್ರೆ ಇವತ್ತಿನ ಚಹಾ ನನ್ನ ಖರ್ಚಲ್ಲಿ ಪಕ್ಕಾ!"
+    }
+  ]
+}

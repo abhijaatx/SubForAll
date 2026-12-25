@@ -188,6 +188,66 @@
       ],
       "estimatedCostInr": 1.004,
       "costNote": "Est. ₹1.00"
+    },
+    {
+      "id": "kn",
+      "code": "kn-IN",
+      "label": "ಕನ್ನಡ",
+      "englishName": "Kannada",
+      "role": "dubbed",
+      "audioSrc": "assets/audio/kn.mp3",
+      "captionsSrc": "assets/captions/kn.json",
+      "estimatedCostInr": 0.95,
+      "costNote": "Seeded estimate",
+      "placeholder": true
+    },
+    {
+      "id": "ml",
+      "code": "ml-IN",
+      "label": "മലയാളം",
+      "englishName": "Malayalam",
+      "role": "dubbed",
+      "audioSrc": "assets/audio/ml.mp3",
+      "captionsSrc": "assets/captions/ml.json",
+      "estimatedCostInr": 0.95,
+      "costNote": "Seeded estimate",
+      "placeholder": true
+    },
+    {
+      "id": "gu",
+      "code": "gu-IN",
+      "label": "ગુજરાતી",
+      "englishName": "Gujarati",
+      "role": "dubbed",
+      "audioSrc": "assets/audio/gu.mp3",
+      "captionsSrc": "assets/captions/gu.json",
+      "estimatedCostInr": 0.95,
+      "costNote": "Seeded estimate",
+      "placeholder": true
+    },
+    {
+      "id": "pa",
+      "code": "pa-IN",
+      "label": "ਪੰਜਾਬੀ",
+      "englishName": "Punjabi",
+      "role": "dubbed",
+      "audioSrc": "assets/audio/pa.mp3",
+      "captionsSrc": "assets/captions/pa.json",
+      "estimatedCostInr": 0.95,
+      "costNote": "Seeded estimate",
+      "placeholder": true
+    },
+    {
+      "id": "ur",
+      "code": "ur-IN",
+      "label": "اردو",
+      "englishName": "Urdu",
+      "role": "dubbed",
+      "audioSrc": "assets/audio/ur.mp3",
+      "captionsSrc": "assets/captions/ur.json",
+      "estimatedCostInr": 0.95,
+      "costNote": "Seeded estimate",
+      "placeholder": true
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "language": "gu",
+  "languageCode": "gu-IN",
+  "placeholder": true,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "અરે મીરા, અહીંની ચા વિના સવાર શરૂ જ નથી થતી!"
+    },
+    {
+      "start": 6.0,
+      "end": 11.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "બિલકુલ સાચું, પણ આજે ભાઈએ આદુ ઓછું નાખ્યું કે મારું ધ્યાન બીજે છે?"
+    },
+    {
+      "start": 11.8,
+      "end": 17.6,
+      "speakerId": "S1",
+      "speaker": "Aarav",
+      "text": "તારું ધ્યાન ફોન પર હતું — અસલી કામ તો મેં પૂરું કરી દીધું!"
+    },
+    {
+      "start": 18.0,
+      "end": 23.4,
+      "speakerId": "S2",
+      "speaker": "Meera",
+      "text": "એમ? તો આજની ચા મારા તરફથી પાક્કી!"
+    }
+  ]
+}
