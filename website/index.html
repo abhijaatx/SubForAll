@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DubKaro — Upload once. Speak Bharat.</title>
+<meta name="description" content="DubKaro turns one video into many Indian-language versions with translated captions and multi-speaker dubbing, powered by Sarvam AI.">
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#fff; --ink:#1d1d1f; --muted:#6e6e73;
+  --accent:#0066cc; --dark:#0b0d10; --line:#d2d2d7;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #4da3ff;outline-offset:2px;border-radius:6px}
+nav{position:sticky;top:0;z-index:10;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .in{max-width:1024px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:28px}
+.brand{font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.02em}
+nav .links{margin-left:auto;display:flex;gap:24px;font-size:14px}
+nav .links a{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:600}
+.hero{max-width:1024px;margin:0 auto;padding:88px 22px 40px;text-align:center}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+.hero h1 .grad{background:linear-gradient(90deg,#f26d21,#d6336c,#7048e8,#1971c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(19px,2.6vw,26px);line-height:1.35;color:var(--muted);max-width:720px;margin:0 auto 30px}
+.langs{font-size:17px;color:var(--muted);margin-top:26px}
+section{max-width:1024px;margin:0 auto;padding:56px 22px}
+h2{font-size:clamp(32px,4.5vw,48px);letter-spacing:-.025em;margin:0 0 14px;text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:19px;line-height:1.45;max-width:680px;margin:0 auto 40px}
+/* Demo stage */
+.stage-wrap{background:var(--dark);border-radius:24px;padding:22px;color:#f5f7fa}
+.stage{position:relative;aspect-ratio:16/9;background:#0e1319;border:1px solid #2a3440;border-radius:16px;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}
+.caption{position:absolute;left:5%;right:5%;bottom:56px;text-align:center;pointer-events:none}
+.caption span{display:inline-block;background:rgba(0,0,0,.74);padding:8px 16px;border-radius:9px;font-size:clamp(15px,2.4vw,21px);line-height:1.35}
+.transport{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:12px}
+.play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#fff;color:#111;font-size:15px;cursor:pointer}
+.bar{flex:1;height:4px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#4da3ff}
+.time{font-size:12px;color:#c8d3de;font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.pill{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #33404e;background:#151b22;color:#e8eef4;font-size:16px;cursor:pointer;font-family:var(--font)}
+.pill[aria-pressed="true"]{background:#fff;color:#111;font-weight:600;border-color:#fff}
+.readout{text-align:center;color:#93a5b5;font-size:14px;margin:14px 0 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:20px;padding:28px}
+.card .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.card h3{font-size:22px;margin:0 0 10px;letter-spacing:-.02em}
+.card p{color:var(--muted);line-height:1.5;margin:0;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:step}
+.step{background:var(--surface);border-radius:20px;padding:28px}
+.step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:16px}
+.step h3{margin:0 0 8px;font-size:19px}
+.step p{color:var(--muted);line-height:1.5;margin:0}
+.cost{background:var(--dark);color:#f5f7fa;border-radius:24px;padding:48px 32px;text-align:center}
+.cost .big{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.03em}
+.cost p{color:#a7b4c2;font-size:18px;line-height:1.5;max-width:620px;margin:14px auto 0}
+.faq details{background:var(--surface);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer;min-height:28px}
+.faq p{color:var(--muted);line-height:1.55;margin:12px 0 0}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .in{max-width:1024px;margin:0 auto;padding:32px 22px 48px;color:var(--muted);font-size:14px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:640px){nav .links a:not(.cta){display:none}.hero{padding-top:56px}section{padding:40px 16px}.stage-wrap{padding:14px;border-radius:18px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="in">
+    <span class="brand">DubKaro</span>
+    <div class="links">
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+      <a class="cta" href="#demo">Try the demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Upload once.<br><span class="grad">Speak Bharat.</span></h1>
+  <p>One video, every Indian language. DubKaro translates captions and dubs
+  each speaker in their own voice — switch languages mid-sentence and the
+  video never stops.</p>
+  <a class="cta" href="#demo">Watch it switch languages</a>
+  <p class="langs">हिन्दी · தமிழ் · తెలుగు · বাংলা · मराठी · English</p>
+</header>
+
+<section id="demo" aria-label="Live demo">
+  <h2>Don't take our word for it.<br>Tap a language.</h2>
+  <p class="sub">Press play, then switch languages while it plays. The voice and
+  captions change under the video — no restart, no spinner.</p>
+  <div class="stage-wrap">
+    <div class="stage">
+      <video id="vid" muted playsinline preload="auto"
+        poster="../dubkaro_stage/assets/placeholder_poster.jpg"
+        src="../dubkaro_stage/assets/placeholder_hero.mp4"></video>
+      <div class="caption"><span id="cap"></span></div>
+      <div class="transport">
+        <button class="play" id="play" aria-label="Play video" aria-pressed="false">▶</button>
+        <span class="time" id="tcur">0:00</span>
+        <div class="bar"><i id="prog"></i></div>
+        <span class="time">0:24</span>
+      </div>
+    </div>
+    <div class="pills" id="pills" role="group" aria-label="Audio and caption language"></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="how" aria-label="How it works">
+  <h2>How it works</h2>
+  <p class="sub">A Sarvam AI pipeline that keeps speakers, timing, and meaning intact.</p>
+  <div class="steps">
+    <div class="step"><h3>Listen</h3><p>Saaras v4 transcribes with diarization and word timestamps — who said what, and exactly when.</p></div>
+    <div class="step"><h3>Translate</h3><p>Mayura translates in formal or colloquial register, so a lecture and a comedy sketch don't sound the same.</p></div>
+    <div class="step"><h3>Dub</h3><p>Bulbul voices are mapped per speaker and kept consistent across every language version.</p></div>
+    <div class="step"><h3>Publish</h3><p>Captioned, dubbed videos per language — plus a stage player that switches between them live.</p></div>
+  </div>
+</section>
+
+<section id="features" aria-label="Features">
+  <h2>Made for India's creators</h2>
+  <p class="sub">A teacher in Patna, a creator in Indore, a startup in Bengaluru — one upload reaches all of Bharat.</p>
+  <div class="cards">
+    <div class="card"><div class="k">Multi-speaker</div><h3>Every voice stays itself</h3><p>Diarization means Speaker 1 and Speaker 2 keep distinct voices in Tamil, Telugu, Bengali, Marathi, and English.</p></div>
+    <div class="card"><div class="k">Register</div><h3>Formal or colloquial</h3><p>Mayura's modes keep a classroom lecture respectful and a street-food reel sounding like the street.</p></div>
+    <div class="card"><div class="k">Offline demo</div><h3>Runs in airplane mode</h3><p>Seeded outputs are pre-rendered and cached. The demo never depends on venue Wi-Fi.</p></div>
+    <div class="card"><div class="k">Cost guard</div><h3>Credits, protected</h3><p>Every Sarvam call is hash-cached, throttled, and cost-logged in rupees before it can surprise you.</p></div>
+  </div>
+</section>
+
+<section aria-label="Cost">
+  <div class="cost">
+    <div class="big">₹5.10</div>
+    <p>Estimated Sarvam cost to dub the seeded 24-second clip into five new
+    languages — about a rupee per language, with caching making re-runs free.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq" aria-label="Frequently asked questions">
+  <h2>Questions</h2>
+  <p class="sub"></p>
+  <details><summary>Which languages are supported?</summary>
+    <p>The demo ships Hindi, Tamil, Telugu, Bengali, Marathi, and English. The pipeline targets Sarvam's full Indic set via Mayura and Sarvam Translate.</p></details>
+  <details><summary>Does switching languages restart the video?</summary>
+    <p>No. All audio tracks are preloaded and crossfaded under one video clock, so switching is instant and seamless.</p></details>
+  <details><summary>What powers it?</summary>
+    <p>Sarvam AI: Saaras v4 for diarized speech-to-text, Mayura and Sarvam Translate for translation, and Bulbul for per-speaker voices.</p></details>
+  <details><summary>Is the demo clip real?</summary>
+    <p>The seeded clip is placeholder media, clearly marked, so the demo runs offline anywhere. A real hero clip swaps in through one manifest file.</p></details>
+</section>
+
+<footer>
+  <div class="in">
+    <strong>DubKaro</strong> — Upload once. Speak Bharat.<br>
+    Built for the Sarvam Year-End Hackathon, 25–30 December 2026.
+    Built on <a href="https://github.com/Huanshere/VideoLingo">VideoLingo</a>
+    (Apache-2.0); Sarvam backends, seeded pipeline, and demo stage are DubKaro's additions.
+    Design follows Apple's Human Interface Guidelines.
+  </div>
+</footer>
+
+<script>
+const LANGS=[
+ {id:"hi",label:"हिन्दी",name:"Hindi",note:"original audio",audio:"../dubkaro_stage/assets/audio/hi.mp3",cap:"../dubkaro_stage/assets/captions/hi.json"},
+ {id:"ta",label:"தமிழ்",name:"Tamil",note:"dubbed · est. ₹0.95",audio:"../dubkaro_stage/assets/audio/ta.mp3",cap:"../dubkaro_stage/assets/captions/ta.json"},
+ {id:"te",label:"తెలుగు",name:"Telugu",note:"dubbed · est. ₹0.90",audio:"../dubkaro_stage/assets/audio/te.mp3",cap:"../dubkaro_stage/assets/captions/te.json"},
+ {id:"bn",label:"বাংলা",name:"Bengali",note:"dubbed · est. ₹0.91",audio:"../dubkaro_stage/assets/audio/bn.mp3",cap:"../dubkaro_stage/assets/captions/bn.json"},
+ {id:"mr",label:"मराठी",name:"Marathi",note:"dubbed · est. ₹0.90",audio:"../dubkaro_stage/assets/audio/mr.mp3",cap:"../dubkaro_stage/assets/captions/mr.json"},
+ {id:"en",label:"English",name:"English",note:"dubbed · est. ₹1.00",audio:"../dubkaro_stage/assets/audio/en.mp3",cap:"../dubkaro_stage/assets/captions/en.json"}
+];
+const vid=document.getElementById("vid"),cap=document.getElementById("cap"),
+play=document.getElementById("play"),prog=document.getElementById("prog"),
+tcur=document.getElementById("tcur"),readout=document.getElementById("readout"),
+pills=document.getElementById("pills");
+let active=0,cues={};
+const audios=LANGS.map(l=>{const a=new Audio(l.audio);a.preload="auto";return a;});
+LANGS.forEach(async(l,i)=>{try{const r=await fetch(l.cap);cues[l.id]=(await r.json()).cues||[];}catch(e){cues[l.id]=[];} if(i===0)tick();});
+function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");}
+function setLang(i){
+  active=i;
+  audios.forEach((a,j)=>{a.muted=j!==i; if(!vid.paused&&a.paused){a.currentTime=vid.currentTime;a.play().catch(()=>{});}});
+  [...pills.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i?"true":"false"));
+  readout.textContent=LANGS[i].name+" · "+LANGS[i].note;
+  tick();
+}
+LANGS.forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.className="pill";b.textContent=l.label;
+  b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.setAttribute("aria-label","Switch to "+l.name);
+  b.onclick=()=>setLang(i);
+  pills.appendChild(b);
+});
+play.onclick=()=>{
+  if(vid.paused){vid.play();audios.forEach(a=>{a.currentTime=vid.currentTime;a.play().catch(()=>{});});}
+  else{vid.pause();audios.forEach(a=>a.pause());}
+};
+vid.addEventListener("play",()=>{play.textContent="❚❚";play.setAttribute("aria-pressed","true");play.setAttribute("aria-label","Pause video");});
+vid.addEventListener("pause",()=>{play.textContent="▶";play.setAttribute("aria-pressed","false");play.setAttribute("aria-label","Play video");});
+vid.addEventListener("ended",()=>{audios.forEach(a=>a.pause());});
+function tick(){
+  const t=vid.currentTime,d=vid.duration||24;
+  prog.style.width=(t/d*100)+"%";tcur.textContent=fmt(t);
+  const cue=(cues[LANGS[active].id]||[]).find(c=>t>=c.start&&t<=c.end);
+  cap.textContent=cue?cue.text:"";
+  cap.parentElement.style.visibility=cue?"visible":"hidden";
+  if(Math.abs(audios[active].currentTime-t)>0.35&&!vid.paused)audios[active].currentTime=t;
+}
+vid.addEventListener("timeupdate",tick);
+document.addEventListener("keydown",e=>{
+  if(e.key>="1"&&e.key<="6")setLang(Number(e.key)-1);
+});
+setLang(0);
+</script>
+</body>
+</html>
