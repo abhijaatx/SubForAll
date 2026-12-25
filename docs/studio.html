@@ -26,6 +26,8 @@ button.secondary{background:transparent;color:var(--text);border:1px solid var(-
 <label for="url">…or paste a video URL (YouTube etc.)</label>
 <input id="url" type="url" placeholder="https://youtube.com/watch?v=…">
 <div class="row"><button id="sendUrl" class="secondary">Use this URL</button></div>
+<label for="srtfile">Captions file (.srt, optional if video has embedded subtitles)</label>
+<input id="srtfile" type="file" accept=".srt">
 <video id="preview" controls hidden></video>
 </section>
 
@@ -57,7 +59,7 @@ button.secondary{background:transparent;color:var(--text);border:1px solid var(-
 </section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);let jobId=null;
 let base=localStorage.getItem('dubkaroBackend')||'';
 $('backend').value=base;
 const api=(p,o)=>fetch(base+p,o);
@@ -71,17 +73,28 @@ async function langs(){let list;try{list=await(await api('/api/languages')).json
  $('tgt').value='ta-IN'}
 async function uploadFile(f){log('Uploading '+f.name+'…');
  if(f.type.startsWith('video')){$('preview').src=URL.createObjectURL(f);$('preview').hidden=false}
- const fd=new FormData();fd.append('file',f);
- const r=await api('/api/upload?existing=replace',{method:'POST',body:fd});
- log(r.ok?'Input accepted. Pick languages and press Start.':'Upload failed: '+await r.text());poll()}
+ const fd=new FormData();fd.append('video',f);
+ const sf=$('srtfile').files[0];if(sf)fd.append('srt',sf);
+ fd.append('source_language',$('src').value);fd.append('target_language',$('tgt').value);
+ try{const r=await api('/api/jobs/upload',{method:'POST',body:fd});
+ if(!r.ok)throw new Error(r.status);jobId=(await r.json()).job_id;
+ log('Job started — translating and dubbing your upload…');pollJob()}
+ catch(e){log('Backend not reachable from this page.')}}
 $('file').onchange=e=>e.target.files[0]&&uploadFile(e.target.files[0]);
 const drop=$('drop');['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.toggle('over',ev==='dragover');
  if(ev==='drop'&&e.dataTransfer.files[0])uploadFile(e.dataTransfer.files[0])}));
-$('sendUrl').onclick=async()=>{const r=await api('/input',{method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({source:$('url').value,existing:'replace'})});log(r.ok?'URL accepted.':'Failed: '+await r.text());poll()};
-$('run').onclick=async()=>{const r=await api('/run',{method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({stage:$('stage').value,dubbing:$('dub').checked,target_language:$('tgt').value,source_language:$('src').value})});
- log(r.ok?'Job started.':'Could not start: '+await r.text());poll()};
+$('sendUrl').onclick=()=>startJob();
+async function startJob(){if(!$('url').value){log('Paste a video URL first (or upload a file above).');return}
+ try{const r=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({url:$('url').value,source_language:$('src').value,target_language:$('tgt').value})});
+ if(!r.ok)throw new Error(r.status);jobId=(await r.json()).job_id;log('Job started — downloading, translating, dubbing…');pollJob()}
+ catch(e){log('Backend not reachable from this page. The live backend link is set at the top of Studio; if it shows demo mode, tell Chai.')}}
+async function pollJob(){if(!jobId)return;try{const j=await(await api('/api/jobs/'+jobId)).json();
+ $('bar').value=j.progress||0;$('state').textContent=(j.step||j.state)+(j.error?' · '+j.error:'');
+ $('files').innerHTML=(j.files||[]).map(f=>`<a href="${base}/api/jobs/${jobId}/files/${f}" download>${f}</a>`).join('');
+ if(j.state==='done')log('Done — download dubbed.mp4 + captions below.');
+ if(j.state==='running')setTimeout(pollJob,2500)}catch(e){setTimeout(pollJob,4000)}}
+$('run').onclick=()=>startJob();
 $('resume').onclick=async()=>log('Resume: '+(await api('/resume',{method:'POST'})).status);
 $('stop').onclick=async()=>log('Stop: '+(await api('/stop',{method:'POST'})).status);
 $('archive').onclick=async()=>log('Archive: '+(await api('/archive',{method:'POST'})).status);

@@ -186,3 +186,6 @@ videolingo_*.log
 output/
 __pycache__/
 *.pyc
+
+jobs/
+uploads/

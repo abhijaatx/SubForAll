@@ -13,7 +13,7 @@ import os
 import shutil
 from pathlib import Path
 
-from fastapi import File, HTTPException, UploadFile
+from fastapi import File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -58,6 +58,41 @@ async def upload(file: UploadFile = File(...), existing: str = "replace"):
 def studio():
     return FileResponse(ROOT / "website" / "studio.html")
 
+
+from pydantic import BaseModel
+from webapp import jobs as jobmod
+
+class JobRequest(BaseModel):
+    url: str
+    source_language: str = "en-IN"
+    target_language: str = "ta-IN"
+
+@app.post("/api/jobs", status_code=202)
+def create_job(req: JobRequest):
+    return {"job_id": jobmod.start_url_job(req.url, req.source_language, req.target_language)}
+
+@app.get("/api/jobs/{job_id}")
+def job_status(job_id: str):
+    return jobmod.status(job_id)
+
+@app.get("/api/jobs/{job_id}/files/{name}")
+def job_download(job_id: str, name: str):
+    p = jobmod.job_file(job_id, name)
+    if not p: raise HTTPException(404, "file not found")
+    return FileResponse(p, filename=p.name)
+
+@app.post("/api/jobs/upload", status_code=202)
+async def create_upload_job(video: UploadFile = File(...), srt: UploadFile | None = File(None),
+                            source_language: str = Form("en-IN"), target_language: str = Form("ta-IN")):
+    uploads = ROOT / "uploads"; uploads.mkdir(exist_ok=True)
+    vdest = uploads / Path(video.filename or "input.mp4").name
+    with vdest.open("wb") as fh: shutil.copyfileobj(video.file, fh)
+    sdest = None
+    if srt and srt.filename:
+        sdest = uploads / Path(srt.filename).name
+        with sdest.open("wb") as fh: shutil.copyfileobj(srt.file, fh)
+    return {"job_id": jobmod.start_upload_job(str(vdest), str(sdest) if sdest else None,
+                                              source_language, target_language)}
 
 app.mount("/", StaticFiles(directory=ROOT / "website", html=True), name="website")
 
