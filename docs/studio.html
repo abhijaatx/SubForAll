@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DubKaro Studio — full app</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#e8590c;--border:#d2d2d7}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--border:#38383a}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}h1{font-size:34px;margin:8px 0 4px}.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}select,input[type=text],input[type=url]{width:100%;min-height:44px;border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--card);color:var(--text);font-size:16px}
+button{min-height:44px;border:0;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.drop{border:2px dashed var(--border);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--text)}progress{width:100%;height:10px}
+#log{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);max-height:220px;overflow:auto}
+.files a{display:inline-block;margin:4px 8px 4px 0;color:var(--accent)}video{width:100%;border-radius:14px;margin-top:12px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style></head><body><main>
+<p><a href="./">← DubKaro home</a></p>
+<h1>DubKaro Studio</h1><p class="sub">The full app: upload once, get captions + dubbing in 10 Indian languages.</p>
+<p><span class="pill" id="health">Checking backend…</span></p>
+
+<section class="card"><h2>1 · Your video</h2>
+<div class="drop" id="drop">Drop a video, audio or .srt file here, or <label style="display:inline;color:var(--accent);cursor:pointer">browse<input id="file" type="file" accept="video/*,audio/*,.srt" hidden></label></div>
+<label for="url">…or paste a video URL (YouTube etc.)</label>
+<input id="url" type="url" placeholder="https://youtube.com/watch?v=…">
+<div class="row"><button id="sendUrl" class="secondary">Use this URL</button></div>
+<video id="preview" controls hidden></video>
+</section>
+
+<section class="card"><h2>2 · Languages &amp; job</h2>
+<label for="src">Source language</label><select id="src"></select>
+<label for="tgt">Target language</label><select id="tgt"></select>
+<label for="stage">Run</label><select id="stage">
+<option value="all">Everything — transcribe, subtitles, dubbing</option>
+<option value="transcribe">Transcribe only</option>
+<option value="subtitles">Subtitles only</option>
+<option value="dubbing">Dubbing only (needs subtitles)</option></select>
+<label><input type="checkbox" id="dub" checked> Include dubbing in “Everything”</label>
+<div class="row"><button id="run">Start</button>
+<button id="resume" class="secondary">Resume checkpoint</button>
+<button id="stop" class="secondary">Stop</button>
+<button id="archive" class="secondary">Archive output</button></div>
+</section>
+
+<section class="card"><h2>3 · Progress &amp; downloads</h2>
+<progress id="bar" value="0" max="1"></progress>
+<p id="state" class="sub">Idle.</p><div class="files" id="files"></div><div id="log" aria-live="polite"></div>
+</section>
+
+<section class="card"><h2>Backend</h2>
+<p class="sub">On the live demo site this page runs in demo mode. To process your own videos, run the server from the repo (<code>uvicorn webapp.server:app --port 8000</code>) with <code>SARVAM_API_KEY</code> set, then point this page at it:</p>
+<label for="backend">Backend URL (blank = same site)</label>
+<input id="backend" type="text" placeholder="http://localhost:8000">
+<div class="row"><button id="saveBackend" class="secondary">Save &amp; reconnect</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let base=localStorage.getItem('dubkaroBackend')||'';
+$('backend').value=base;
+const api=(p,o)=>fetch(base+p,o);
+function log(m){$('log').textContent+=new Date().toLocaleTimeString()+'  '+m+'\n';$('log').scrollTop=1e9}
+async function health(){try{const r=await api('/api/health');const j=await r.json();
+ $('health').textContent=j.sarvam_key_configured?'Backend connected · Sarvam key set':'Backend connected · no Sarvam key (seeded demo only)';}
+ catch(e){$('health').textContent='Demo mode — no backend connected (see Backend section below)'}}
+async function langs(){let list;try{list=await(await api('/api/languages')).json()}catch(e){
+ list=[['hi-IN','हिन्दी Hindi'],['ta-IN','தமிழ் Tamil'],['te-IN','తెలుగు Telugu'],['bn-IN','বাংলা Bengali'],['mr-IN','मराठी Marathi'],['kn-IN','ಕನ್ನಡ Kannada'],['ml-IN','മലയാളം Malayalam'],['gu-IN','ગુજરાતી Gujarati'],['pa-IN','ਪੰਜਾਬੀ Punjabi'],['ur-IN','اردو Urdu'],['en-IN','English']].map(([code,label])=>({code,label}))}
+ for(const s of[$('src'),$('tgt')])s.innerHTML=list.map(l=>`<option value="${l.code}">${l.label}</option>`).join('');
+ $('tgt').value='ta-IN'}
+async function uploadFile(f){log('Uploading '+f.name+'…');
+ if(f.type.startsWith('video')){$('preview').src=URL.createObjectURL(f);$('preview').hidden=false}
+ const fd=new FormData();fd.append('file',f);
+ const r=await api('/api/upload?existing=replace',{method:'POST',body:fd});
+ log(r.ok?'Input accepted. Pick languages and press Start.':'Upload failed: '+await r.text());poll()}
+$('file').onchange=e=>e.target.files[0]&&uploadFile(e.target.files[0]);
+const drop=$('drop');['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.toggle('over',ev==='dragover');
+ if(ev==='drop'&&e.dataTransfer.files[0])uploadFile(e.dataTransfer.files[0])}));
+$('sendUrl').onclick=async()=>{const r=await api('/input',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({source:$('url').value,existing:'replace'})});log(r.ok?'URL accepted.':'Failed: '+await r.text());poll()};
+$('run').onclick=async()=>{const r=await api('/run',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({stage:$('stage').value,dubbing:$('dub').checked,target_language:$('tgt').value,source_language:$('src').value})});
+ log(r.ok?'Job started.':'Could not start: '+await r.text());poll()};
+$('resume').onclick=async()=>log('Resume: '+(await api('/resume',{method:'POST'})).status);
+$('stop').onclick=async()=>log('Stop: '+(await api('/stop',{method:'POST'})).status);
+$('archive').onclick=async()=>log('Archive: '+(await api('/archive',{method:'POST'})).status);
+$('saveBackend').onclick=()=>{base=$('backend').value.replace(/\/$/,'');localStorage.setItem('dubkaroBackend',base);health();langs();poll()};
+async function poll(){try{const j=await(await api('/status')).json();
+ $('bar').value=j.progress||0;
+ $('state').textContent=`${j.state}${j.step?' · '+j.step:''}${j.error?' · '+j.error:''}${j.pause_message?' · '+j.pause_message:''}`;
+ $('files').innerHTML=(j.files||[]).map(f=>`<a href="${base}/files/${encodeURIComponent(f)}" download>${f}</a>`).join('');
+ if(j.active)setTimeout(poll,2000)}catch(e){}}
+health();langs();poll();
+</script></body></html>

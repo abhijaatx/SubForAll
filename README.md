@@ -35,6 +35,23 @@ python3 dubkaro_stage/serve.py --port 8080
 Press play, then tap a language pill mid-sentence. The video never restarts;
 the voice and captions change under it.
 
+## DubKaro Studio — the full app
+
+The website's **Studio** page is the complete application, not just a demo:
+upload a video/audio/SRT or paste a URL, choose source and target languages,
+run transcribe / subtitles / dubbing / everything, watch live progress,
+resume checkpoints, stop, archive, and download every output.
+
+```bash
+export SARVAM_API_KEY=...   # server-side only
+uvicorn webapp.server:app --host 0.0.0.0 --port 8000
+# website: http://localhost:8000   studio: http://localhost:8000/studio
+```
+
+GitHub Pages serves the static website + studio UI in demo mode; processing
+your own videos needs this backend running (locally or any host) with the
+Sarvam key in its environment. The studio page can point at a backend URL.
+
 ## Run the pipeline (seeded, offline)
 
 ```bash
