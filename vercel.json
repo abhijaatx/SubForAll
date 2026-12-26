@@ -1,0 +1,5 @@
+{
+  "outputDirectory": "docs",
+  "functions": { "api/*.js": { "maxDuration": 60 } },
+  "rewrites": [{ "source": "/studio", "destination": "/studio.html" }]
+}
